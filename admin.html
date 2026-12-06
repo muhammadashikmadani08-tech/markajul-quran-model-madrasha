@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>অ্যাডমিন প্যানেল | মারকাজুল কুরআন মডেল মাদ্রাসা</title>
-<meta name="description" content="মারকাজুল কুরআন মডেল মাদ্রাসার ওয়েবসাইটের লেখা, নোটিশ, বিভাগ ও গ্যালারি বদলানোর অ্যাডমিন প্যানেল।">
+<meta name="description" content="মারকাজুল কুরআন মডেল মাদ্রাসার ওয়েবসাইটের লেখা, নোটিশ, বিভাগ, শিক্ষক ও গ্যালারি বদলানোর অ্যাডমিন প্যানেল।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
@@ -93,13 +93,26 @@
     <!-- বিভাগসমূহ -->
     <section class="admin-card">
       <h2>বিভাগসমূহ — তালিকা</h2>
-      <p class="form-hint">নতুন বিভাগ যুক্ত করুন, আগেরটা এডিট করুন বা মুছে ফেলুন।</p>
+      <p class="form-hint">নতুন বিভাগ যুক্ত করুন, আগেরটা এডিট করুন বা মুছে ফেলুন। বিভাগের কার্ডে ক্লিক করলে ডিটেইল পাতা খুলবে — চিপ ও বিস্তারিত বিবরণ সেখানে দেখাবে।</p>
       <div id="deptList"></div>
       <form id="deptForm">
         <div id="deptFields"></div>
         <button class="btn-admin" id="deptSubmit" type="submit">যুক্ত করুন</button>
         <button class="btn-admin btn-secondary" id="deptCancel" type="button" hidden>বাতিল</button>
         <p class="status-text" id="deptStatus" role="status"></p>
+      </form>
+    </section>
+
+    <!-- শিক্ষকমণ্ডলী -->
+    <section class="admin-card">
+      <h2>শিক্ষকমণ্ডলী — তালিকা</h2>
+      <p class="form-hint">শিক্ষকের নাম, পদ/বিভাগ, ছবির লিংক ও সংক্ষিপ্ত পরিচিতি যুক্ত করুন। ছবি আগে অন্য কোথাও আপলোড করে তার লিংক বসান — সরাসরি ফাইল আপলোড করা যায় না।</p>
+      <div id="teacherList"></div>
+      <form id="teacherForm">
+        <div id="teacherFields"></div>
+        <button class="btn-admin" id="teacherSubmit" type="submit">যুক্ত করুন</button>
+        <button class="btn-admin btn-secondary" id="teacherCancel" type="button" hidden>বাতিল</button>
+        <p class="status-text" id="teacherStatus" role="status"></p>
       </form>
     </section>
 
@@ -230,7 +243,8 @@
       { key: 'heroChip2', label: 'তথ্যের চিপ ২', type: 'text' },
       { key: 'heroChip3', label: 'তথ্যের চিপ ৩', type: 'text' },
       { key: 'heroBtnNotices', label: 'বোতাম: সাম্প্রতিক নোটিশ', type: 'text' },
-      { key: 'heroBtnContact', label: 'বোতাম: যোগাযোগ করুন', type: 'text' }
+      { key: 'heroBtnContact', label: 'বোতাম: যোগাযোগ করুন', type: 'text' },
+      { key: 'heroBtnAdmission', label: 'বোতাম: ভর্তি আবেদন করুন', type: 'text' }
     ]},
     { section: 'আমাদের সম্পর্কে', hint: 'পরিচিতি অংশের লেখা ও "এক নজরে" কার্ডের ঘরগুলো।', fields: [
       { key: 'aboutTitle', label: 'শিরোনাম', type: 'text' },
@@ -245,6 +259,21 @@
     { section: 'বিভাগসমূহ (শিরোনাম)', hint: 'বিভাগ অংশের শিরোনাম ও নিচের লাইন। বিভাগের কার্ডগুলো নিচের "বিভাগসমূহ — তালিকা" থেকে বদলাতে হয়।', fields: [
       { key: 'departmentsTitle', label: 'শিরোনাম', type: 'text' },
       { key: 'departmentsSub', label: 'শিরোনামের নিচের লাইন', type: 'text' }
+    ]},
+    { section: 'শিক্ষকমণ্ডলী (শিরোনাম)', hint: 'শিক্ষক অংশের শিরোনাম ও লাইনগুলো। শিক্ষকদের নাম-ছবি নিচের "শিক্ষকমণ্ডলী — তালিকা" থেকে বদলাতে হয়।', fields: [
+      { key: 'teachersTitle', label: 'শিরোনাম', type: 'text' },
+      { key: 'teachersSub', label: 'শিরোনামের নিচের লাইন', type: 'text' },
+      { key: 'teachersEmptyText', label: 'শিক্ষক না থাকলে দেখানো লেখা', type: 'text' }
+    ]},
+    { section: 'দান (সহযোগিতা)', hint: 'দান অংশের লেখা ও বোতাম। বোতামের লিংক খালি রাখলে যোগাযোগ অংশে যাবে।', fields: [
+      { key: 'donateEyebrow', label: 'ছোট লাইন', type: 'text' },
+      { key: 'donateTitle', label: 'শিরোনাম', type: 'text' },
+      { key: 'donateText', label: 'লেখা', type: 'textarea' },
+      { key: 'donatePoint1', label: 'পয়েন্ট ১', type: 'text' },
+      { key: 'donatePoint2', label: 'পয়েন্ট ২', type: 'text' },
+      { key: 'donatePoint3', label: 'পয়েন্ট ৩', type: 'text' },
+      { key: 'donateBtnText', label: 'বোতামের লেখা', type: 'text' },
+      { key: 'donateBtnUrl', label: 'বোতামের লিংক (URL)', type: 'url' }
     ]},
     { section: 'নোটিশ (শিরোনাম)', hint: 'নোটিশ অংশের শিরোনাম ও লাইনগুলো। নোটিশগুলো নিচের "নোটিশ — তালিকা" থেকে বদলাতে হয়।', fields: [
       { key: 'noticesTitle', label: 'শিরোনাম', type: 'text' },
@@ -564,10 +593,26 @@
       fields: [
         { key: 'icon', label: 'আইকন (ইমোজি, ঐচ্ছিক)', type: 'text', placeholder: '📖' },
         { key: 'name', label: 'বিভাগের নাম', type: 'text', required: true },
-        { key: 'description', label: 'বিবরণ', type: 'textarea', required: true }
+        { key: 'description', label: 'বিবরণ', type: 'textarea', required: true },
+        { key: 'chips', label: 'তথ্যের চিপ (কমা দিয়ে আলাদা করুন, ঐচ্ছিক)', type: 'text', placeholder: 'প্লে থেকে ৫ম শ্রেণি পর্যন্ত, বয়স অনুযায়ী পাঠদান' },
+        { key: 'details', label: 'বিস্তারিত বিবরণ (ডিটেইল পাতায় দেখাবে; ফাঁকা লাইন দিলে নতুন অনুচ্ছেদ হবে, ঐচ্ছিক)', type: 'textarea' }
       ],
       titleOf: function (d) { return d.name || ''; },
       subOf: function (d) { return d.description || ''; }
+    }),
+    setupManager({
+      collection: 'teachers', sortDir: 1,
+      listId: 'teacherList', fieldsId: 'teacherFields', formId: 'teacherForm',
+      statusId: 'teacherStatus', submitId: 'teacherSubmit', cancelId: 'teacherCancel',
+      addLabel: 'যুক্ত করুন', editLabel: 'আপডেট করুন',
+      fields: [
+        { key: 'name', label: 'শিক্ষকের নাম', type: 'text', required: true },
+        { key: 'role', label: 'পদ / বিভাগ', type: 'text', placeholder: 'নূরানী বিভাগ' },
+        { key: 'photoUrl', label: 'ছবির লিংক (URL, ঐচ্ছিক)', type: 'url', placeholder: 'https://...' },
+        { key: 'bio', label: 'সংক্ষিপ্ত পরিচিতি (ঐচ্ছিক)', type: 'textarea' }
+      ],
+      titleOf: function (d) { return d.name || ''; },
+      subOf: function (d) { return d.role || ''; }
     }),
     setupManager({
       collection: 'notices', sortDir: -1,

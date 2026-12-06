@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বিভাগ | মারকাজুল কুরআন মডেল মাদ্রাসা</title>
+<meta name="description" id="metaDesc" content="মারকাজুল কুরআন মডেল মাদ্রাসার বিভাগ সম্পর্কে বিস্তারিত — মেদুয়া, মুন্সির হাট, দৌলতখান, ভোলা।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="32" r="30" fill="#0b6e4f"/><path d="M32 14c-4 4-9 6-14 6v26c5 0 10-2 14-6 4 4 9 6 14 6V20c-5 0-10-2-14-6z" fill="#fff"/><path d="M32 18v26" stroke="#0b6e4f" stroke-width="2"/><path d="M22 26c3 0 6 1 8 2M22 32c3 0 6 1 8 2M42 26c-3 0-6 1-8 2M42 32c-3 0-6 1-8 2" stroke="#c9a227" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>মারকাজুল কুরআন মডেল মাদ্রাসা</strong>
+        <small>Markajul Quran Model Madrasha</small>
+      </span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html#home">হোম</a>
+      <a href="index.html#about">আমাদের সম্পর্কে</a>
+      <a href="index.html#departments">বিভাগসমূহ</a>
+      <a href="index.html#notices">নোটিশ</a>
+      <a href="index.html#gallery">গ্যালারি</a>
+      <a href="index.html#contact">যোগাযোগ</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Detail hero -->
+<section class="dept-hero" id="deptHero">
+  <div class="dept-hero-inner">
+    <div class="dept-icon" id="deptIcon" aria-hidden="true">📖</div>
+    <span class="dept-pill">শিক্ষা বিভাগ</span>
+    <h1 id="deptName">বিভাগ</h1>
+    <div class="dept-chips" id="deptChips"></div>
+  </div>
+</section>
+
+<!-- Detail body -->
+<div class="dept-body" id="deptBodyWrap">
+  <div class="dept-card" id="deptBody"></div>
+  <a class="dept-back" href="index.html#departments">← সব বিভাগ দেখুন</a>
+</div>
+
+<!-- Not found -->
+<div class="dept-notfound" id="deptNotFound" hidden>
+  <h2>বিভাগটি পাওয়া যায়নি</h2>
+  <p class="muted">লিংকটি ঠিক আছে কি না দেখে আবার চেষ্টা করুন।</p>
+  <a class="dept-back" href="index.html#departments">← সব বিভাগ দেখুন</a>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <p><strong>মারকাজুল কুরআন মডেল মাদ্রাসা</strong> • Markajul Quran Model Madrasha</p>
+  <p>মেদুয়া, মুন্সির হাট, দৌলতখান, ভোলা • প্রতিষ্ঠিত: ২০২৪</p>
+  <p class="copyright">© <span id="year">২০২৬</span> সর্বস্বত্ব সংরক্ষিত</p>
+</footer>
+
+<script>const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAcbXVlqHRU1GeQ0j1vJ_Qu9SBVgmzEo9g",
+  authDomain: "markajul-quran-model-madrasha.firebaseapp.com",
+  projectId: "markajul-quran-model-madrasha",
+  storageBucket: "markajul-quran-model-madrasha.firebasestorage.app",
+  messagingSenderId: "696271498774",
+  appId: "1:696271498774:web:d081de65715d80dd45cf37"
+};</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* মোবাইল মেনু */
+  var menuBtn = document.getElementById('menuBtn');
+  var mainNav = document.getElementById('mainNav');
+  if (menuBtn && mainNav) {
+    menuBtn.addEventListener('click', function () {
+      var open = mainNav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mainNav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { mainNav.classList.remove('open'); });
+    });
+  }
+
+  /* ফুটারের সাল (বাংলা সংখ্যা) */
+  var yearEl = document.getElementById('year');
+  if (yearEl) {
+    var digits = '০১২৩৪৫৬৭৮৯';
+    yearEl.textContent = String(new Date().getFullYear()).replace(/\d/g, function (d) { return digits[d]; });
+  }
+
+  function nonEmpty(v) {
+    return typeof v === 'string' && v.trim() !== '';
+  }
+
+  /* Firestore-এ বিভাগ না থাকলে দেখানো আগের (fallback) তথ্য।
+     লেখাগুলো মূল পাতায় থাকা মাদরাসার নিজের লেখা থেকেই নেওয়া। */
+  var FALLBACK = {
+    nurani: {
+      icon: '📖',
+      name: 'নূরানী বিভাগ',
+      description: 'কুরআন শরিফ সহিহভাবে পড়ার ভিত্তি — হরফ চেনা, তাজবিদসহ তিলাওয়াত, প্রয়োজনীয় মাসনুন দোয়া ও আদব-আখলাকের প্রাথমিক শিক্ষা।',
+      chips: ['হরফ চেনা', 'তাজবিদসহ তিলাওয়াত', 'মাসনুন দোয়া']
+    },
+    play5: {
+      icon: '✏️',
+      name: 'প্লে – ৫ম শ্রেণি',
+      description: 'প্লে থেকে ৫ম শ্রেণি পর্যন্ত ধাপে ধাপে পাঠদান। শিশুদের বয়স ও মেধা অনুযায়ী যত্নের সঙ্গে পড়াশোনা করানো হয়।',
+      chips: ['প্লে থেকে ৫ম শ্রেণি পর্যন্ত', 'বয়স ও মেধা অনুযায়ী পাঠদান']
+    }
+  };
+
+  /* চিপ: অ্যাডমিন প্যানেলে লেখা কমা-দেওয়া লেখা বা তালিকা — দুটোই চলে। */
+  function parseChips(v) {
+    var out = [];
+    if (Array.isArray(v)) {
+      v.forEach(function (c) { if (nonEmpty(c)) out.push(c.trim()); });
+    } else if (typeof v === 'string') {
+      v.split(/[,،\n]/).forEach(function (c) { if (nonEmpty(c)) out.push(c.trim()); });
+    }
+    return out;
+  }
+
+  function render(d) {
+    var iconEl = document.getElementById('deptIcon');
+    var nameEl = document.getElementById('deptName');
+    var chipsEl = document.getElementById('deptChips');
+    var bodyEl = document.getElementById('deptBody');
+    iconEl.textContent = nonEmpty(d.icon) ? d.icon : '📖';
+    nameEl.textContent = d.name;
+    document.title = d.name + ' | মারকাজুল কুরআন মডেল মাদ্রাসা';
+
+    chipsEl.innerHTML = '';
+    var chips = parseChips(d.chips);
+    if (chips.length) {
+      chipsEl.hidden = false;
+      chips.forEach(function (c) {
+        var s = document.createElement('span');
+        s.textContent = c;
+        chipsEl.appendChild(s);
+      });
+    } else {
+      chipsEl.hidden = true;
+    }
+
+    bodyEl.innerHTML = '';
+    var text = nonEmpty(d.details) ? d.details : (d.description || '');
+    String(text).split(/\n\s*\n/).forEach(function (para) {
+      if (!para.trim()) return;
+      var p = document.createElement('p');
+      p.textContent = para.trim();
+      bodyEl.appendChild(p);
+    });
+  }
+
+  function showNotFound() {
+    document.getElementById('deptHero').hidden = true;
+    document.getElementById('deptBodyWrap').hidden = true;
+    document.getElementById('deptNotFound').hidden = false;
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var id = params.get('id') || '';
+  var fallback = FALLBACK[id];
+
+  /* আগের লেখা আগে দেখিয়ে দাও, তারপর Firestore-এ নতুন তথ্য থাকলে বদলে নাও। */
+  if (fallback) render(fallback);
+
+  var cfg = null;
+  try {
+    if (typeof FIREBASE_CONFIG !== 'undefined') cfg = FIREBASE_CONFIG;
+  } catch (e) { cfg = null; }
+  if (!cfg || typeof cfg.apiKey !== 'string' || !cfg.apiKey || typeof firebase === 'undefined') {
+    if (!fallback) showNotFound();
+    return;
+  }
+
+  var db;
+  try {
+    if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(cfg);
+    db = firebase.firestore();
+  } catch (e) {
+    if (!fallback) showNotFound();
+    return;
+  }
+
+  db.collection('departments').doc(id).get().then(function (snap) {
+    if (!snap.exists) {
+      if (!fallback) showNotFound();
+      return;
+    }
+    var d = snap.data() || {};
+    if (!nonEmpty(d.name)) {
+      if (!fallback) showNotFound();
+      return;
+    }
+    render(d);
+  }).catch(function () {
+    if (!fallback) showNotFound();
+  });
+})();
+</script>
+</body>
+</html>

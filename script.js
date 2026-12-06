@@ -105,22 +105,32 @@ if (yearEl) {
     if (metaDesc && nonEmpty(d.metaDescription)) metaDesc.setAttribute('content', d.metaDescription);
   }).catch(function () { /* fallback লেখাই থাকবে */ });
 
+  function bnDigits(n) {
+    var digits = '০১২৩৪৫৬৭৮৯';
+    return String(n).replace(/\d/g, function (d) { return digits[d]; });
+  }
+
   /* ---- departments: বিভাগের কার্ড ---- */
   db.collection('departments').get().then(function (snap) {
     if (snap.empty) return;
     var docs = [];
     snap.forEach(function (doc) {
       var d = doc.data() || {};
-      if (nonEmpty(d.name)) docs.push(d);
+      if (nonEmpty(d.name)) docs.push({ id: doc.id, d: d });
     });
     if (!docs.length) return;
-    docs.sort(function (a, b) { return tsMillis(a.createdAt) - tsMillis(b.createdAt); });
+    docs.sort(function (a, b) { return tsMillis(a.d.createdAt) - tsMillis(b.d.createdAt); });
     var wrap = document.getElementById('deptCards');
     if (!wrap) return;
     wrap.innerHTML = '';
-    docs.forEach(function (d) {
+    docs.forEach(function (item, i) {
+      var d = item.d;
       var card = document.createElement('article');
       card.className = 'card';
+      var num = document.createElement('span');
+      num.className = 'card-num';
+      num.setAttribute('aria-hidden', 'true');
+      num.textContent = bnDigits(('0' + (i + 1)).slice(-2));
       var icon = document.createElement('div');
       icon.className = 'card-icon';
       icon.setAttribute('aria-hidden', 'true');
@@ -129,10 +139,66 @@ if (yearEl) {
       h3.textContent = d.name;
       var p = document.createElement('p');
       p.textContent = d.description || '';
+      var more = document.createElement('a');
+      more.className = 'card-more';
+      more.href = 'department.html?id=' + encodeURIComponent(item.id);
+      more.textContent = 'বিস্তারিত দেখুন →';
+      card.appendChild(num);
       card.appendChild(icon);
       card.appendChild(h3);
       card.appendChild(p);
+      card.appendChild(more);
       wrap.appendChild(card);
+    });
+  }).catch(function () {});
+
+  /* ---- teachers: শিক্ষকমণ্ডলী ---- */
+  db.collection('teachers').get().then(function (snap) {
+    if (snap.empty) return;
+    var docs = [];
+    snap.forEach(function (doc) {
+      var d = doc.data() || {};
+      if (nonEmpty(d.name)) docs.push(d);
+    });
+    if (!docs.length) return;
+    docs.sort(function (a, b) { return tsMillis(a.createdAt) - tsMillis(b.createdAt); });
+    var grid = document.getElementById('teacherGrid');
+    if (!grid) return;
+    var empty = document.getElementById('teacherEmpty');
+    if (empty) empty.remove();
+    docs.forEach(function (d) {
+      var card = document.createElement('article');
+      card.className = 'teacher-card';
+      var initial = document.createElement('div');
+      initial.className = 'teacher-initial';
+      initial.setAttribute('aria-hidden', 'true');
+      initial.textContent = d.name.trim().charAt(0);
+      if (nonEmpty(d.photoUrl)) {
+        var img = document.createElement('img');
+        img.className = 'teacher-photo';
+        img.src = d.photoUrl;
+        img.alt = d.name;
+        img.loading = 'lazy';
+        initial.style.display = 'none';
+        img.onerror = function () { img.remove(); initial.style.display = 'flex'; };
+        card.appendChild(img);
+      }
+      card.appendChild(initial);
+      var h3 = document.createElement('h3');
+      h3.textContent = d.name;
+      card.appendChild(h3);
+      if (nonEmpty(d.role)) {
+        var role = document.createElement('div');
+        role.className = 'teacher-role';
+        role.textContent = d.role;
+        card.appendChild(role);
+      }
+      if (nonEmpty(d.bio)) {
+        var p = document.createElement('p');
+        p.textContent = d.bio;
+        card.appendChild(p);
+      }
+      grid.appendChild(card);
     });
   }).catch(function () {});
 
